@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#ff0080,#7928ca,#00c6ff,#ffcc00);
+background-size:400% 400%;
+animation:bg 10s infinite ease;
+}
+
+@keyframes bg{
+
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+
+}
+
+.container{
+
+width:90%;
+max-width:420px;
+background:rgba(255,255,255,.12);
+backdrop-filter:blur(18px);
+padding:35px;
+border-radius:25px;
+text-align:center;
+color:white;
+box-shadow:0 10px 35px rgba(0,0,0,.3);
+
+}
+
+h1{
+
+font-size:40px;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-12px);}
+
+}
+
+h2{
+
+margin-top:15px;
+font-size:30px;
+color:#fff700;
+}
+
+.cake{
+
+font-size:80px;
+margin:25px 0;
+
+animation:rotate 4s linear infinite;
+
+}
+
+@keyframes rotate{
+
+from{transform:rotate(0);}
+to{transform:rotate(360deg);}
+
+}
+
+p{
+
+margin-top:15px;
+font-size:18px;
+line-height:1.6;
+
+}
+
+button{
+
+margin-top:25px;
+padding:14px 35px;
+font-size:18px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+background:#ff1493;
+color:white;
+transition:.4s;
+
+}
+
+button:hover{
+
+transform:scale(1.08);
+
+}
+
+#message{
+
+margin-top:20px;
+font-size:22px;
+font-weight:bold;
+display:none;
+
+}
+
+/* Balloons */
+
+.balloon{
+
+position:absolute;
+bottom:-150px;
+font-size:55px;
+animation:float linear infinite;
+
+}
+
+@keyframes float{
+
+0%{
+
+transform:translateY(0);
+}
+
+100%{
+
+transform:translateY(-130vh);
+}
+
+}
+
+/* Canvas */
+
+canvas{
+
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+
+}
+
+@media(max-width:600px){
+
+h1{
+
+font-size:32px;
+
+}
+
+h2{
+
+font-size:24px;
+
+}
+
+.container{
+
+padding:25px;
+
+}
+
+button{
+
+width:100%;
+
+}
+
+}
+
+</style>
+
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="container">
+
+<h1>🎉 Happy Birthday 🎉</h1>
+
+<h2>Dear Friend ❤️</h2>
+
+<div class="cake">🎂</div>
+
+<p>
+
+May your life be filled with happiness,
+success, love and endless smiles.
+
+Have an amazing birthday!
+
+</p>
+
+<button onclick="showWish()">
+
+🎁 Open Surprise
+
+</button>
+
+<div id="message">
+
+🥳 Wishing You a Wonderful Birthday! 🎉🎂🎈❤️
+
+</div>
+
+</div>
+
+<script>
+
+function showWish(){
+
+document.getElementById("message").style.display="block";
+
+}
+
+/////////////////////////////////////////////////
+// BALLOONS
+/////////////////////////////////////////////////
+
+const emojis=["🎈","🎈","🎈","🎈"];
+
+for(let i=0;i<20;i++){
+
+let b=document.createElement("div");
+
+b.className="balloon";
+
+b.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+
+b.style.left=Math.random()*100+"vw";
+
+b.style.animationDuration=(6+Math.random()*5)+"s";
+
+b.style.fontSize=(40+Math.random()*35)+"px";
+
+document.body.appendChild(b);
+
+}
+
+/////////////////////////////////////////////////
+// CONFETTI
+/////////////////////////////////////////////////
+
+const canvas=document.getElementById("confetti");
+
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+
+canvas.height=window.innerHeight;
+
+let pieces=[];
+
+for(let i=0;i<250;i++){
+
+pieces.push({
+
+x:Math.random()*canvas.width,
+
+y:Math.random()*canvas.height,
+
+r:Math.random()*6+2,
+
+d:Math.random()*250,
+
+color:`hsl(${Math.random()*360},100%,50%)`,
+
+tilt:Math.random()*10,
+
+speed:2+Math.random()*3
+
+});
+
+}
+
+function draw(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+pieces.forEach(p=>{
+
+ctx.beginPath();
+
+ctx.fillStyle=p.color;
+
+ctx.fillRect(p.x,p.y,p.r,p.r*3);
+
+});
+
+update();
+
+requestAnimationFrame(draw);
+
+}
+
+function update(){
+
+pieces.forEach(p=>{
+
+p.y+=p.speed;
+
+p.x+=Math.sin(p.d);
+
+if(p.y>canvas.height){
+
+p.y=-20;
+
+p.x=Math.random()*canvas.width;
+
+}
+
+});
+
+}
+
+draw();
+
+window.onresize=()=>{
+
+canvas.width=window.innerWidth;
+
+canvas.height=window.innerHeight;
+
+}
+
+</script>
+
+</body>
+</html>
